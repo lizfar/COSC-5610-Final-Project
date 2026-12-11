@@ -1,0 +1,37 @@
+Clinical prognosis model
+
+The risk score uses three inputs: age, AML type, and chromosome risk.
+AML type is compared with M2. Chromosome risk is compared with favorable.
+A hazard ratio above 1 means higher risk of dying sooner.
+
+Beat AML: training concordance 0.719, cross-validation 0.702 (sd 0.022).
+TCGA, scored once: concordance 0.677.
+TARGET: training concordance 0.665, cross-validation 0.639 (sd 0.013).
+
+Beat AML hazard ratios
+age_per_10_years: 1.42
+fab_M0: 1.25
+fab_M1: 1.02
+fab_M3: 0.12
+fab_M4: 0.93
+fab_M5: 1.03
+fab_M6: 1.61
+fab_M7: 3.00
+fab_UNKNOWN: 1.10
+risk_INTERMEDIATE: 2.23
+risk_ADVERSE: 2.19
+risk_UNKNOWN: 1.26
+
+TARGET hazard ratios
+age_per_10_years: 1.28
+fab_M0: 1.53
+fab_M1: 0.91
+fab_M3: 0.00
+fab_M4: 1.13
+fab_M5: 0.81
+fab_M6: 0.84
+fab_M7: 0.58
+fab_UNKNOWN: 1.41
+risk_INTERMEDIATE: 3.61
+risk_ADVERSE: 3.89
+risk_UNKNOWN: 3.27

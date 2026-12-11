@@ -1,0 +1,42 @@
+AML prognosis model results
+
+Adult models were trained on Beat AML with 5-fold cross-validation.
+TCGA was scored once, after the Beat model was finished.
+TARGET was trained and cross-validated on its own.
+Cross-validation uses 5 folds. Gene choice and scaling happen inside each training fold.
+
+Beat AML cross-validation and TCGA external concordance
+cox_age: training 0.697, cross-validation 0.698 (sd 0.043), out-of-fold 0.695, TCGA 0.682.
+  - no large gap between training, cross-validation, and the comparison with age
+cox_clinical: training 0.719, cross-validation 0.702 (sd 0.023), out-of-fold 0.698, TCGA 0.678.
+  - does not improve on age alone (0.698 versus 0.702)
+cox_full: training 0.781, cross-validation 0.707 (sd 0.038), out-of-fold 0.703, TCGA 0.636.
+  - does not improve on age alone (0.698 versus 0.707)
+deepsurv_full: training 0.772, cross-validation 0.693 (sd 0.050), out-of-fold 0.685, TCGA 0.651.
+  - does not improve on age alone (0.698 versus 0.693)
+rsf_full: training 0.805, cross-validation 0.714 (sd 0.031), out-of-fold 0.708, TCGA 0.672.
+  - overfit: training concordance 0.805 is higher than cross-validation 0.714 by more than 0.08
+
+TARGET cross-validation
+cox_age: training 0.522, cross-validation 0.473 (sd 0.051), out-of-fold 0.492.
+  - weak signal: cross-validation concordance is 0.473, close to 0.50
+cox_clinical: training 0.665, cross-validation 0.638 (sd 0.014), out-of-fold 0.637.
+  - no large gap between training, cross-validation, and the comparison with age
+cox_full: training 0.717, cross-validation 0.636 (sd 0.025), out-of-fold 0.635.
+  - overfit: training concordance 0.717 is higher than cross-validation 0.636 by more than 0.08
+deepsurv_full: training 0.704, cross-validation 0.628 (sd 0.035), out-of-fold 0.611.
+  - no large gap between training, cross-validation, and the comparison with age
+rsf_full: training 0.774, cross-validation 0.618 (sd 0.028), out-of-fold 0.618.
+  - overfit: training concordance 0.774 is higher than cross-validation 0.618 by more than 0.08
+
+2-year yes-or-no results
+beat logistic_2yr: ROC-AUC 0.780, precision 0.809, recall 0.751, confusion matrix [[85, 40], [56, 169]].
+  - predicting death for every person would have precision 0.643
+target logistic_2yr: ROC-AUC 0.680, precision 0.465, recall 0.607, confusion matrix [[326, 169], [95, 147]].
+  - predicting death for every person would have precision 0.328
+tcga_external logistic_2yr: ROC-AUC 0.697, precision 0.716, recall 0.872, confusion matrix [[18, 27], [10, 68]].
+
+Data warnings carried into the model report
+beat: median follow-up is under one year, so the 2-year yes-or-no model drops a large group whose 2-year outcome is still unknown.
+tcga: median follow-up is under one year, so the 2-year yes-or-no model drops a large group whose 2-year outcome is still unknown.
+TARGET discovery patients die more often than validation patients. The discovery list was enriched for relapse, so a model trained on all TARGET patients is tilted toward harder cases.

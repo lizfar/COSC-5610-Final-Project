@@ -1,0 +1,59 @@
+Data checks before modeling
+
+beat
+Patients in the modeling table: 444. Used after requiring age: 442.
+Missing age removed: 2.
+Deaths: 244 of 442 (55.2%). Median recorded follow-up: 306 days.
+2-year label known: 350. Left blank because follow-up ended before 2 years: 92.
+Mean age of people left out of the 2-year label: 53.9. Mean age of people kept in it: 56.8.
+Chromosome-risk counts: ADVERSE 174, FAVORABLE 156, INTERMEDIATE 96, UNKNOWN 16
+AML-type counts: UNKNOWN 171, M1 60, M5 58, M2 58, M4 52, M3 18, M0 18, M6 4, M7 3
+Kaplan-Meier median survival for FAVORABLE: more than half were still alive at the end of recorded follow-up (n=156).
+Kaplan-Meier median survival for INTERMEDIATE: 314 days (n=96).
+Kaplan-Meier median survival for ADVERSE: 256 days (n=174).
+
+tcga
+Patients in the modeling table: 150. Used after requiring age: 150.
+Missing age removed: 0.
+Deaths: 96 of 150 (64.0%). Median recorded follow-up: 335 days.
+2-year label known: 123. Left blank because follow-up ended before 2 years: 27.
+Mean age of people left out of the 2-year label: 50.4. Mean age of people kept in it: 54.9.
+Chromosome-risk counts: INTERMEDIATE 82, ADVERSE 36, FAVORABLE 30, UNKNOWN 2
+AML-type counts: M2 38, M1 35, M4 29, M0 15, M3 14, M5 14, M6 2, UNKNOWN 2, M7 1
+Kaplan-Meier median survival for FAVORABLE: more than half were still alive at the end of recorded follow-up (n=30).
+Kaplan-Meier median survival for INTERMEDIATE: 489 days (n=82).
+Kaplan-Meier median survival for ADVERSE: 225 days (n=36).
+
+target
+Patients in the modeling table: 763. Used after requiring age: 763.
+Missing age removed: 0.
+Deaths: 306 of 763 (40.1%). Median recorded follow-up: 1593 days.
+2-year label known: 737. Left blank because follow-up ended before 2 years: 26.
+Mean age of people left out of the 2-year label: 9.4. Mean age of people kept in it: 9.5.
+Chromosome-risk counts: INTERMEDIATE 344, FAVORABLE 283, ADVERSE 111, UNKNOWN 25
+AML-type counts: M4 179, M2 162, M5 139, UNKNOWN 129, M1 82, M7 33, M0 22, M6 15, M3 2
+Kaplan-Meier median survival for FAVORABLE: more than half were still alive at the end of recorded follow-up (n=283).
+Kaplan-Meier median survival for INTERMEDIATE: 1482 days (n=344).
+Kaplan-Meier median survival for ADVERSE: 865 days (n=111).
+TARGET BOTH: 95 patients, deaths 30.5%, median follow-up 1883 days.
+TARGET DISCOVERY: 303 patients, deaths 50.5%, median follow-up 1161 days.
+TARGET VALIDATION: 365 patients, deaths 34.0%, median follow-up 1643 days.
+
+Gene-level differences between Beat AML and TCGA
+CD109: Beat mean 4.07, TCGA mean 3.82, standardized difference 0.11.
+CPNE3: Beat mean 6.62, TCGA mean 6.15, standardized difference 0.39.
+CPNE8: Beat mean 3.95, TCGA mean 4.14, standardized difference -0.09.
+INPP4B: Beat mean 3.69, TCGA mean 4.40, standardized difference -0.40.
+SPINK2: Beat mean 4.24, TCGA mean 4.31, standardized difference -0.03.
+PLXNC1: Beat mean 6.03, TCGA mean 6.14, standardized difference -0.08.
+LSP1: Beat mean 7.80, TCGA mean 6.42, standardized difference 0.89.
+DDIT4: Beat mean 6.45, TCGA mean 3.25, standardized difference 1.91.
+SLC40A1: Beat mean 5.75, TCGA mean 6.31, standardized difference -0.30.
+CD79A: Beat mean 3.78, TCGA mean 3.94, standardized difference -0.14.
+CD19: Beat mean 1.95, TCGA mean 2.97, standardized difference -0.92.
+These literature genes differ strongly in scale between the adult studies: LSP1, DDIT4, CD19. The external test is reported both with Beat's scaling and with ranks computed inside each study.
+
+Warnings
+beat: median follow-up is under one year, so the 2-year yes-or-no model drops a large group whose 2-year outcome is still unknown.
+tcga: median follow-up is under one year, so the 2-year yes-or-no model drops a large group whose 2-year outcome is still unknown.
+TARGET discovery patients die more often than validation patients. The discovery list was enriched for relapse, so a model trained on all TARGET patients is tilted toward harder cases.
